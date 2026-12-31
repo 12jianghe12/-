@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>出入库申报系统</title>
+  <meta name="description" content="出入库申报系统：在线提交出入库申报、上传资料并实时查看审核进度。" />
+  <meta name="theme-color" content="#082a34" />
+  <link rel="stylesheet" href="styles.css?v=36" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="出入库申报系统首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.4 3.1 8.1 7.5 9.5 4.4-1.4 7.5-5.1 7.5-9.5V6L12 3Z"/><path d="m8.5 12 2.3 2.3 4.7-4.8"/></svg>
+        </span>
+        <span class="brand-text">
+          <strong>出入库申报系统</strong>
+          <small>INBOUND &amp; OUTBOUND DECLARATION</small>
+        </span>
+      </a>
+      <div class="top-actions">
+        <span id="serviceBadge" class="service-badge"><i></i><span>正在连接服务…</span></span>
+        <div id="sessionArea" class="session-area"></div>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-glow glow-one"></div>
+      <div class="hero-glow glow-two"></div>
+      <div class="hero-content">
+        <div class="hero-copy">
+          <span class="eyebrow"><i></i> 出入库业务 · 在线申报</span>
+          <h1>进出库申报，<br/><em>在线一次办好。</em></h1>
+          <p>出入库申报、资料上传、审核进度，一个网站全部办妥。少排队、少等待，让每一次申报都更从容。</p>
+          <div class="hero-trust">
+            <div><b>3 步</b><span>完成申报</span></div>
+            <div><b>实时</b><span>查看审核</span></div>
+            <div><b>全程</b><span>进度可查</span></div>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-grid"></div>
+          <div class="route-line"></div>
+          <div class="art-card card-a"><span class="art-icon blue">入</span><div><b>入库申报</b><small>供应商送货到厂</small></div></div>
+          <div class="art-card card-b"><span class="art-icon teal">审</span><div><b>管理员审核</b><small>在线查看结果</small></div></div>
+          <div class="art-card card-c"><span class="art-icon amber">到</span><div><b>到厂核验</b><small>按申报时间到场</small></div></div>
+        </div>
+      </div>
+    </section>
+
+    <main class="page-body">
+      <section id="loginView" class="login-view" hidden>
+        <div class="login-card">
+          <span class="section-kicker">ENTERPRISE ACCOUNT</span>
+          <div class="auth-tabs" role="tablist" aria-label="企业用户账号">
+            <button type="button" id="authLoginTab" class="auth-tab active" role="tab" aria-selected="true">登录</button>
+            <button type="button" id="authRegisterTab" class="auth-tab" role="tab" aria-selected="false">注册企业账号</button>
+          </div>
+          <h2 id="authHeading">企业用户登录</h2>
+          <p id="authDesc" class="section-desc">使用已注册的手机号和密码登录，查看自己的申报进度。</p>
+          <form id="loginForm" novalidate>
+            <div class="form-field">
+              <label for="loginPhone">手机号</label>
+              <input id="loginPhone" name="phone" type="tel" maxlength="20" inputmode="tel" autocomplete="username" placeholder="请输入注册手机号" required />
+            </div>
+            <div class="form-field">
+              <label for="loginPassword">密码</label>
+              <input id="loginPassword" name="password" type="password" maxlength="64" autocomplete="current-password" placeholder="请输入账号密码" required />
+            </div>
+            <p id="loginError" class="form-error" hidden></p>
+            <button id="loginSubmit" class="primary-btn" type="submit"><span>登录申报中心</span><b>→</b></button>
+            <p class="login-tip">还没有账号？点击上方「注册企业账号」。旧版无密码账号首次登录时，请先注册并用原申报编号激活。</p>
+          </form>
+          <form id="registerForm" hidden novalidate>
+            <div class="form-field">
+              <label for="registerCompany">企业名称</label>
+              <input id="registerCompany" name="companyName" type="text" maxlength="100" autocomplete="organization" placeholder="例如：华东化工有限公司" required />
+            </div>
+            <div class="form-row two">
+              <div class="form-field">
+                <label for="registerContact">联系人</label>
+                <input id="registerContact" name="contactName" type="text" maxlength="30" autocomplete="name" placeholder="请输入联系人姓名" required />
+              </div>
+              <div class="form-field">
+                <label for="registerPhone">手机号</label>
+                <input id="registerPhone" name="phone" type="tel" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="将作为登录账号" required />
+              </div>
+            </div>
+            <div class="form-row two">
+              <div class="form-field">
+                <label for="registerPassword">设置密码</label>
+                <input id="registerPassword" name="password" type="password" maxlength="64" autocomplete="new-password" placeholder="至少 6 位" required />
+              </div>
+              <div class="form-field">
+                <label for="registerConfirm">确认密码</label>
+                <input id="registerConfirm" name="confirmPassword" type="password" maxlength="64" autocomplete="new-password" placeholder="再次输入密码" required />
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="registerLegacyNo">旧版申报编号（仅旧账号首次激活时填写）</label>
+              <input id="registerLegacyNo" name="appointmentNo" type="text" maxlength="30" placeholder="例如：AP-20261230-001；新账号注册可留空" />
+            </div>
+            <p id="registerError" class="form-error" hidden></p>
+            <button id="registerSubmit" class="primary-btn wide" type="submit"><span>注册并登录</span><b>→</b></button>
+            <p class="login-tip">每个手机号对应一个企业用户账号，密码只保存加密结果。新账号不能查看其他企业的申报；旧版无密码账号需填写一条原申报编号进行激活。</p>
+          </form>
+        </div>
+        <aside class="guide-card">
+          <span class="section-kicker light">DECLARATION GUIDE</span>
+          <h3>申报办理流程</h3>
+          <ol class="steps">
+            <li><span>01</span><div><b>填写申报</b><small>选择入/出库方向，填写货物、车辆和预计到厂时间。</small></div></li>
+            <li><span>02</span><div><b>等待审核</b><small>管理员审核通过后，页面会自动更新申报进度；未通过会显示审核意见。</small></div></li>
+            <li><span>03</span><div><b>到厂办理</b><small>按申报时间到场，工人按管理员选定的库位核对并确认放置完成。</small></div></li>
+          </ol>
+          <div class="guide-note"><b>温馨提示</b><span>请至少预留 30 分钟办理时间；如车辆或货品有变化，请及时取消原申报后重新提交。</span></div>
+        </aside>
+      </section>
+
+      <section id="workspace" class="workspace" hidden>
+        <div class="welcome-bar">
+          <div class="welcome-copy">
+            <span class="section-kicker light">DECLARATION CENTER</span>
+            <h2 id="welcomeTitle">欢迎回来</h2>
+            <p id="welcomeSub">在这里新建申报，或查看你的申报进度。</p>
+          </div>
+          <div class="welcome-actions">
+            <button id="refreshBtn" class="ghost-btn light" type="button"><span class="refresh-icon">↻</span> 刷新列表</button>
+            <button id="logoutBtn" class="ghost-btn light" type="button">退出登录</button>
+          </div>
+        </div>
+
+        <div id="statusBanner" class="status-banner" hidden></div>
+
+        <div class="workspace-grid">
+          <section class="panel booking-panel" aria-labelledby="bookingTitle">
+            <div class="panel-heading">
+              <div>
+                <span class="section-kicker">NEW DECLARATION</span>
+                <h3 id="bookingTitle">新建申报</h3>
+              </div>
+              <span class="required-note"><i>*</i> 为必填</span>
+            </div>
+            <form id="bookingForm" novalidate>
+              <fieldset class="direction-fieldset">
+                <legend>申报方向 <i>*</i></legend>
+                <div class="direction-options">
+                  <label class="direction-option">
+                    <input type="radio" name="direction" value="入库" checked />
+                    <span class="direction-card"><span class="dir-icon in">↓</span><span><b>入库申报</b><small>供应商送货入库</small></span></span>
+                  </label>
+                  <label class="direction-option">
+                    <input type="radio" name="direction" value="出库" />
+                    <span class="direction-card"><span class="dir-icon out">↑</span><span><b>出库申报</b><small>客户领用出库</small></span></span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <div class="form-row two">
+                <div class="form-field">
+                  <label for="goodsName">危险品名称 <i>*</i></label>
+                  <select id="goodsName" required><option value="">请选择危险品</option></select>
+                </div>
+                <div class="form-field">
+                  <label for="unit">计量单位</label>
+                  <input id="unit" type="text" readonly placeholder="随危险品自动带出" />
+                </div>
+              </div>
+
+              <div class="form-row two">
+                <div class="form-field">
+                  <label for="quantity">申报数量 <i>*</i></label>
+                  <input id="quantity" type="number" min="0.001" step="0.001" placeholder="请输入大于 0 的数量" required />
+                </div>
+                <div class="form-field">
+                  <label for="expectedAt">预计到厂时间 <i>*</i></label>
+                  <input id="expectedAt" type="datetime-local" required />
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="partnerName"><span id="partnerLabel">供应商</span> <i>*</i></label>
+                <input id="partnerName" type="text" maxlength="100" placeholder="请输入供应商名称" required />
+              </div>
+
+              <div class="form-row two">
+                <div class="form-field">
+                  <label for="vehiclePlate">车牌号</label>
+                  <input id="vehiclePlate" type="text" maxlength="20" placeholder="例如：苏A·12345" />
+                </div>
+                <div class="form-field">
+                  <label for="driverName">司机姓名</label>
+                  <input id="driverName" type="text" maxlength="30" placeholder="请输入司机姓名" />
+                </div>
+              </div>
+
+              <div class="form-row two">
+                <div class="form-field">
+                  <label for="driverPhone">司机手机号</label>
+                  <input id="driverPhone" type="tel" maxlength="20" inputmode="tel" placeholder="用于到厂联系" />
+                </div>
+                <div class="form-field">
+                  <label for="permitNo">许可证 / 资质编号</label>
+                  <input id="permitNo" type="text" maxlength="50" placeholder="请输入证照编号" />
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="remark">备注</label>
+                <textarea id="remark" rows="2" maxlength="500" placeholder="如有特殊要求，请在此说明（选填）"></textarea>
+              </div>
+
+              <div class="form-field">
+                <label for="attachments">申报资料附件 <i>*</i></label>
+                <label class="file-drop" for="attachments">
+                  <span class="file-drop-icon">＋</span>
+                  <span><b>选择许可证、资质或现场照片</b><small>支持图片或 PDF，可多选；至少 1 份</small></span>
+                </label>
+                <input id="attachments" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.webp" hidden />
+                <div id="attachmentPreview" class="file-list"></div>
+                <p class="field-hint">附件会实际上传给管理员，可在管理端直接打开查看；请保留原件并在到厂核验时出示。单个附件不超过 5 MB，总大小不超过 8 MB。如果提示“没有上传实际内容”，请按 Ctrl + F5 强制刷新页面后重新选择附件。</p>
+              </div>
+
+              <p id="bookingError" class="form-error" hidden></p>
+              <button id="bookingSubmit" class="primary-btn wide" type="submit"><span>提交申报</span><b>→</b></button>
+            </form>
+          </section>
+
+          <section class="panel list-panel" aria-labelledby="myAppointmentsTitle">
+            <div class="panel-heading list-heading">
+              <div>
+                <span class="section-kicker">MY DECLARATIONS</span>
+                <h3 id="myAppointmentsTitle">我的申报</h3>
+              </div>
+              <span id="appointmentTotal" class="count-pill">0 条</span>
+            </div>
+            <div id="filterRow" class="filter-row" role="tablist" aria-label="按状态筛选申报"></div>
+            <div id="appointmentList" class="appointment-list"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>出入库申报系统</span>
+      <span>安全申报 · 有序到厂 · 全程可查</span>
+      <span>© <span id="footerYear"></span> INBOUND &amp; OUTBOUND DECLARATION</span>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js?v=36"></script>
+</body>
+</html>
